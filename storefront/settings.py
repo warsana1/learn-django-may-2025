@@ -1,4 +1,5 @@
 from decouple import config
+from datetime import timedelta
 
 
 """
@@ -164,4 +165,8 @@ DJOSER = {
     'SERIALIZERS': {
         'user_create': 'core.serializers.UserCreateSerializer'
     }
+}
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(days=5),
 }
