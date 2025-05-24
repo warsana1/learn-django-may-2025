@@ -139,6 +139,6 @@ class CreateOrderSerializer(serializers.Serializer):
         print(self.validated_data['cart_id'])
         print(self.context['user_id'])
 
-        (customer, created) = Customer.objects.get_or_create(
+        customer = Customer.objects.get(
             user_id=self.context['user_id'])
         Order.objects.create(customer=customer)
